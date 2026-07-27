@@ -7,3 +7,11 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         "&copy; OpenStreetMap contributors"
 
 }).addTo(map);
+
+map.on("click", function(e){
+
+    const lat = e.latlng.lat;
+    const lng = e.latlng.lng;
+    addWaypoint(lat, lng);
+
+});
