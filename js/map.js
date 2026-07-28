@@ -8,10 +8,12 @@ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 }).addTo(map);
 
-map.on("click", function(e){
+map.on("click", function (e) {
 
-    const lat = e.latlng.lat;
-    const lng = e.latlng.lng;
-    addWaypoint(lat, lng);
+    if (state.currentMode !== "addWaypoint") {
+        return;
+    }
+
+    addWaypoint(e.latlng.lat, e.latlng.lng);
 
 });

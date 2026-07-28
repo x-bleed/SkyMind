@@ -17,13 +17,18 @@ function addWaypoint(lat, lng) {
 
     const waypoint = {
 
-        id: mission.waypoints.length + 1,
+        id: state.mission.waypoints.length + 1,
         latitude: lat,
         longitude: lng
 
     };
 
-    mission.waypoints.push(waypoint);
-    console.log(mission.waypoints);
+    state.mission.waypoints.push(waypoint);
+    
+    L.marker([lat, lng])
+        .addTo(map)
+        .bindPopup(`Waypoint ${waypoint.id}`);
+
+    console.log(state.mission);
 
 }
