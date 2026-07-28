@@ -2,6 +2,17 @@ const state = {
 
     currentMode: "idle",
 
+
+    drone: {
+
+        model: "Custom UAV",
+        batteryCapacity: 100,
+        speed: 10,
+        consumptionRate: 1.5
+
+    },
+
+
     mission: {
 
         name: "",
@@ -13,5 +24,5 @@ const state = {
         estimatedBattery: 100
 
     }
-
+    
 };
